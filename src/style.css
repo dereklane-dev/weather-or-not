@@ -1,0 +1,99 @@
+/* General Styles */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222222;
+}
+
+/* Application Layout */
+
+#app {
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* Header */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #333333;
+  text-decoration: none;
+}
+
+/* Search */
+
+.search-section {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.search-section input {
+  width: 350px;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.search-section button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #333333;
+  color: white;
+  cursor: pointer;
+}
+
+/* Weather Section */
+
+.weather-section {
+  text-align: center;
+  padding: 40px;
+  background-color: white;
+  border-radius: 12px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hourly-list {
+    overflow-x: auto;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+}
