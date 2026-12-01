@@ -1,18 +1,20 @@
 <template>
-    <section v-if="weather" class="chart-section">
-        <h2>Hourly Temperature</h2>
-
-        <Line
+    <section v-if="weather" class="charts-section">
+        <div class="chart-card">
+            <h2>Hourly Temperature</h2>
+            <Line
             :data="temperatureData"
             :options="temperatureOptions"
-        />
+            />
+        </div>
 
-        <h2>Hourly Rainfall</h2>
-
-        <Bar
+        <div class="chart-card">
+            <h2>Hourly Rainfall</h2>
+            <Bar
             :data="rainfallData"
             :options="rainfallOptions"
-        />
+            />
+        </div>
     </section>
 </template>
 

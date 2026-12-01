@@ -7,11 +7,9 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #f4f6f8;
-  color: #222222;
+  background-color: #e9eef2;
+  color: #263442;
 }
-
-/* Application Layout */
 
 #app {
   min-height: 100vh;
@@ -29,16 +27,26 @@ body {
 
 .app-header h1 {
   font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #263442;
 }
 
 nav {
   display: flex;
-  gap: 25px;
+  gap: 28px;
 }
 
 nav a {
-  color: #333333;
+  color: #263442;
   text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+nav a:hover {
+  opacity: 0.65;
 }
 
 /* Search */
@@ -52,40 +60,208 @@ nav a {
 
 .search-section input {
   width: 350px;
-  padding: 12px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #263442;
+  outline: none;
+}
+
+.search-section input:focus {
+  border-color: #647f96;
+  box-shadow: 0 0 0 3px rgba(100, 127, 150, 0.15);
 }
 
 .search-section button {
-  padding: 12px 20px;
+  padding: 13px 22px;
   border: none;
-  border-radius: 8px;
-  background-color: #333333;
+  border-radius: 10px;
+  background-color: #344b60;
   color: white;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-/* Weather Section */
+.search-section button:hover {
+  background-color: #263b4e;
+}
+
+/* Current Weather */
 
 .weather-section {
   text-align: center;
   padding: 40px;
-  background-color: white;
-  border-radius: 12px;
+  background: rgba(235, 241, 245, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
 }
 
-/* Responsive layout */
+/* Hourly Forecast */
+
+.hourly-section {
+  margin: 30px auto;
+  max-width: 1000px;
+  padding: 24px;
+  background: rgba(235, 241, 245, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(38, 52, 66, 0.06);
+}
+
+.hourly-section h2 {
+  margin-bottom: 20px;
+}
+
+.hourly-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 30px;
+  overflow-x: auto;
+  padding: 15px 10px 20px;
+}
+
+.hourly-item {
+  flex: 0 0 90px;
+  min-height: 145px;
+  text-align: center;
+  padding: 18px 10px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(38, 52, 66, 0.05);
+}
+
+.hourly-time {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.hourly-item img {
+  width: 48px;
+  height: 48px;
+}
+
+.hourly-temp {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.hourly-rain {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* Weather Charts */
+
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: 24px;
+  background: rgba(235, 241, 245, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(38, 52, 66, 0.06);
+}
+
+.chart-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.chart-card canvas {
+  max-height: 250px;
+}
+
+/* 3-Day Forecast */
+
+#forecast {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 24px;
+  text-align: center;
+  background: rgba(235, 241, 245, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(38, 52, 66, 0.06);
+}
+
+#forecast h2 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#forecast table {
+  width: 100%;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+#forecast th,
+#forecast td {
+  padding: 14px 20px;
+  text-align: center;
+}
+
+#forecast th {
+  font-weight: 600;
+  border-bottom: 1px solid rgba(38, 52, 66, 0.15);
+}
+
+/* Responsive Layout */
+
 @media (max-width: 600px) {
+  #app {
+    padding: 15px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
   nav {
-    display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
   }
 
+  .search-section input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .weather-section {
+    padding: 25px 15px;
+  }
+
   .hourly-list {
-    overflow-x: auto;
+    gap: 12px;
+  }
+
+  .charts-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 
   table {

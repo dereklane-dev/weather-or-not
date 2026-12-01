@@ -1,6 +1,6 @@
 <template>
-    <section v-if="weather" class="hourly-section">
-        <h2>Today's Hourly Forecast</h2>
+    <section v-if="weather" id="hourly" class="hourly-section">
+        <h2>Hourly Forecast</h2>
 
         <div class="hourly-list">
         <div
@@ -8,16 +8,18 @@
             :key="hour.time"
             class="hourly-item"
         >
-            <p>{{ formatTime(hour.time) }}</p>
+            <p class="hourly-time">{{ formatTime(hour.time) }}</p>
 
             <img
             :src="hour.condition.icon"
             :alt="hour.condition.text"
             >
 
-            <p>{{ Math.round(hour.temp_f) }}°F</p>
+            <p class="hourly-temp">{{ Math.round(hour.temp_f) }}°</p>
 
-            <p>Rain: {{ hour.chance_of_rain }}%</p>
+            <p class="hourly-rain">
+            {{ hour.chance_of_rain }}%
+            </p>
         </div>
         </div>
     </section>
@@ -41,6 +43,6 @@ export default {
             hour12: true
         })
         }
-    }   
+    }
 }
 </script>

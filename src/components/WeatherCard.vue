@@ -1,5 +1,5 @@
 <template>
-    <section v-if="weather" class="weather-section">
+    <div v-if="weather" class="weather-content">
         <h2>
             {{ weather.location.name }}, {{ weather.location.region }}
         </h2>
@@ -22,7 +22,7 @@
             |
             Low: {{ Math.round(weather.forecast.forecastday[0].day.mintemp_f) }}°F
         </p>
-    </section>
+    </div>
 </template>
 
 <script>
